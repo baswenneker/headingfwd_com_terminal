@@ -5,7 +5,7 @@ lang: nl
 kicker: "Experiment · tone of voice"
 excerpt: "Zo train je gratis een model met jouw tone of voice. Met de prompt die het hele traject met je doorloopt: data ophalen, trainen en een blinde test."
 tags: ["tone-of-voice", "fine-tuning", "tinker", "claude-code"]
-draft: true
+draft: false
 ---
 
 Zo train je gratis een model met jouw tone of voice.
