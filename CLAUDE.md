@@ -142,6 +142,7 @@ src/
 │   │   ├── terminal-commands.ts  # Command registry & feed line model
 │   │   ├── video-previews.tsx    # Click-to-play case videos (client)
 │   │   ├── post-body.tsx     # Markdown → editorial layout (posts and cases)
+│   │   ├── code-block.tsx    # Copy button and fold for fenced code (client)
 │   │   └── captcha-overlay.tsx
 │   ├── api/
 │   │   ├── chat/route.ts     # AI streaming endpoint (Vercel AI SDK)
@@ -155,7 +156,7 @@ src/
 │   ├── posts.ts              # Blog post loader, validation & visibility
 │   ├── workshops.ts          # Workshop offer pages (unlisted, noindex)
 │   ├── site-content.ts       # About, specialities, stack, contact
-│   └── blog/                 # Post rendering: remark plugin, charts, assets
+│   └── blog/                 # Post rendering: remark plugin, charts, assets, outline
 ├── server/
 │   ├── api/
 │   │   ├── routers/
