@@ -15,6 +15,8 @@ import {
   type Post,
 } from "~/content/posts";
 import { getRoutablePost, getRoutablePosts } from "~/content/cached-posts";
+import { postOutline, readingMinutes } from "~/content/blog/outline";
+import { sourceSerif } from "~/app/fonts";
 
 /**
  * `/blog/<slug>` — one post, server-rendered outside the terminal.
@@ -154,34 +156,83 @@ export default async function PostPage({ params }: PostPageProps) {
   const isDraft = Boolean(post.draft) && draftPreviewEnabled();
   const copy = POST_COPY[post.lang];
 
+  const outline = postOutline(post.body);
+
   return (
-    <div className={styles.shell}>
+    <div
+      className={`${styles.shell} ${styles.postShell} ${sourceSerif.variable}`}
+    >
       <script
         type="application/ld+json"
         // Built from the post's own validated frontmatter — safe to inline.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd(post)) }}
       />
 
+      <nav className={styles.siteBar} aria-label="Site">
+        <Link href="/" className={styles.wordmark}>
+          <span aria-hidden="true">&gt;&gt;</span> HEADINGFWD
+        </Link>
+        <Link href="/blog" className={styles.backLink}>
+          {copy.allPosts}
+        </Link>
+      </nav>
+
       {/*
         The root layout owns the `html` element and cannot see route params,
         so a Dutch post states its language here instead. The same language
         is stated in the structured data and the Open Graph locale.
+
+        On a wide screen the article is a reading column with a margin to its
+        left. The kicker, the contents, the section numerals and the item
+        labels sit in that margin; on a narrow one they fold back above what
+        they belong to.
       */}
-      <article lang={POST_LOCALES[post.lang].html} className={styles.article}>
-        <div className={styles.metaBar}>
-          <span className={styles.kicker}>{post.kicker ?? "HeadingFWD"}</span>
-          <time dateTime={post.date}>
-            {formatPostDate(post.date, post.lang)}
-          </time>
-        </div>
+      <article
+        lang={POST_LOCALES[post.lang].html}
+        className={`${styles.article} ${styles.margined}`}
+      >
+        <header className={styles.postHeader}>
+          <p className={styles.kicker}>{post.kicker ?? "HeadingFWD"}</p>
 
-        {isDraft ? (
-          <p className={blog.draftBanner} data-post-draft-banner="">
-            Draft — not published. Visible here because this is not production.
+          {isDraft ? (
+            <p className={blog.draftBanner} data-post-draft-banner="">
+              Draft — not published. Visible here because this is not
+              production.
+            </p>
+          ) : null}
+
+          <h1 className={styles.title}>{post.title}</h1>
+
+          <p className={styles.byline}>
+            <span>{copy.author}</span>
+            <time dateTime={post.date}>
+              {formatPostDate(post.date, post.lang)}
+            </time>
+            <span>
+              {copy.readingTime.replace(
+                "{n}",
+                String(readingMinutes(post.body)),
+              )}
+            </span>
           </p>
-        ) : null}
+        </header>
 
-        <h1 className={styles.title}>{post.title}</h1>
+        {outline.length > 1 ? (
+          <nav className={styles.toc} aria-label={copy.contents}>
+            <div className={styles.tocInner}>
+              <p className={styles.tocLabel}>{copy.contents}</p>
+              <ol>
+                {outline.map((section) => (
+                  <li key={section.id}>
+                    <a href={`#${section.id}`}>
+                      <span>{section.roman}</span> {section.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </nav>
+        ) : null}
 
         <div className={styles.body}>
           <PostBody
@@ -196,7 +247,10 @@ export default async function PostPage({ params }: PostPageProps) {
         In the post's own language: this notice is written for a visitor who
         arrived from a copy on LinkedIn, and it has to be read to land.
       */}
-      <footer className={blog.origin} lang={POST_LOCALES[post.lang].html}>
+      <footer
+        className={`${blog.origin} ${styles.marginedFooter}`}
+        lang={POST_LOCALES[post.lang].html}
+      >
         <p>{copy.origin}</p>
         <p>
           <Link href="/blog">← {copy.allPosts}</Link>

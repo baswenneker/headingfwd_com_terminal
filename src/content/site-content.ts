@@ -100,6 +100,16 @@ export const POST_COPY = {
       "dan is deze pagina het origineel.",
     allPosts: "alle posts",
     backToTerminal: "terug naar de terminal",
+    author: "Bas Wenneker",
+    readingTime: "{n} min lezen",
+    contents: "Inhoud",
+    code: {
+      copy: "Kopieer",
+      copied: "Gekopieerd",
+      expand: "Toon alle {n} regels",
+      collapse: "Inklappen",
+      lines: "{n} regels",
+    },
   },
   en: {
     footnoteLabel: "Sources",
@@ -109,5 +119,15 @@ export const POST_COPY = {
       "elsewhere, this page is the original.",
     allPosts: "all posts",
     backToTerminal: "back to the terminal",
+    author: "Bas Wenneker",
+    readingTime: "{n} min read",
+    contents: "Contents",
+    code: {
+      copy: "Copy",
+      copied: "Copied",
+      expand: "Show all {n} lines",
+      collapse: "Collapse",
+      lines: "{n} lines",
+    },
   },
 } as const;

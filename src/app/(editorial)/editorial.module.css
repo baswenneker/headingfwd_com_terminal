@@ -11,9 +11,11 @@
  *
  * Tokens mirror the terminal's: the cyan accent, the near-black surface, the
  * light body text, hairline rules at low white opacity. Typography is
- * JetBrains Mono throughout — no serif. Mono at reading length is compensated
- * with a smaller body size, a looser line height and slightly negative
- * letter spacing rather than by changing typeface.
+ * JetBrains Mono, with one exception: the running text of a blog post is set
+ * in Source Serif 4 (see "Post page" at the end), because mono at reading
+ * length tired the eye. A case and a workshop page are still mono throughout,
+ * compensated with a smaller body size, a looser line height and slightly
+ * negative letter spacing.
  */
 
 /* ─── Shell ──────────────────────────────────────────────────────────────── */
@@ -621,5 +623,369 @@
 
   .listMeta {
     padding-top: 0;
+  }
+}
+
+/* ─── Code blocks ────────────────────────────────────────────────────────── */
+/*
+ * Every fenced block renders through `code-block.tsx`: a bar with the line
+ * count and a copy button over the code, and a fold for long blocks. Folding
+ * only clips with `max-height`; the text is all in the HTML.
+ */
+
+.body [data-post-code] {
+  margin: 0 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.body [data-post-code-bar] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.body [data-post-code-bar] button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.body [data-post-code-bar] button:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.body [data-post-code] pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.body [data-post-code]:not([data-open]) [data-post-code-body] {
+  position: relative;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.body [data-post-code]:not([data-open]) [data-post-code-body]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(rgba(4, 6, 8, 0), #040608);
+  pointer-events: none;
+}
+
+.body [data-post-code-toggle] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid var(--rule-faint);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.body [data-post-code-toggle]:hover {
+  background: rgba(46, 230, 246, 0.06);
+}
+
+/* ─── Post page: reading column with a margin ────────────────────────────── */
+/*
+ * A blog post reads in one column of `--measure`, its running text set in
+ * Source Serif 4. On a wide screen a margin of `--margin` sits to its left:
+ * the kicker, the contents, the section numerals and the item labels hang
+ * there, so the text keeps one left edge from top to bottom. Below the
+ * breakpoint the margin folds away and each of those sits above what it
+ * belongs to.
+ *
+ * Scoped to `.margined` so a case and a workshop page keep their layout.
+ */
+
+.postShell {
+  max-width: calc(936px + 2 * clamp(16px, 4vw, 56px));
+}
+
+.siteBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+}
+
+.wordmark {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--accent);
+}
+
+.margined {
+  --margin: 200px;
+  --gutter: 56px;
+  --measure: 680px;
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.postHeader {
+  padding-top: clamp(32px, 6vw, 72px);
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.postHeader .kicker {
+  margin: 0 0 16px;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.postHeader [data-post-draft-banner] {
+  margin: 0 0 20px;
+}
+
+.postHeader .title {
+  margin: 0;
+  font-size: clamp(30px, 4.6cqw, 50px);
+  letter-spacing: -0.045em;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 28px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.byline > :first-child {
+  color: var(--ink-strong);
+}
+
+.toc {
+  display: none;
+}
+
+/* Running text in the serif. `:where` keeps this rule at the weight of two
+   classes, so a mono rule above that sets the size of a specific paragraph
+   (an item number, a quote source) still wins on size. */
+.margined .body :where(p, li, blockquote) {
+  max-width: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+/* The small print around the text stays mono: item numbers and notes in the
+   margin, captions, quote sources, stat labels and the source list. */
+.margined
+  .body
+  :is(
+    [data-post-item-number],
+    [data-post-aside],
+    [data-post-quote-source],
+    [data-post-stats],
+    [data-post-sources],
+    figcaption
+  )
+  :is(p, li) {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.margined
+  .body
+  :is([data-post-aside], [data-post-sources], figcaption)
+  :is(p, li) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.margined .body :where(ul, ol, blockquote) {
+  max-width: none;
+}
+
+.margined .body p code,
+.margined .body li code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+}
+
+.margined .body ul > li::before {
+  top: 0.05em;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.margined .body [data-post-lead] p {
+  max-width: none;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* The first paragraph is the stand-first; the rest of the lead reads as body. */
+.margined .body [data-post-lead] > p:first-child {
+  font-size: clamp(20px, 2.2cqw, 23px);
+  line-height: 1.5;
+  color: var(--ink-strong);
+}
+
+.margined .body [data-post-section-heading] {
+  font-size: clamp(20px, 2.4cqw, 26px);
+  letter-spacing: -0.03em;
+}
+
+.margined .body [data-post-item] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.margined .body [data-post-item-side] {
+  position: static;
+}
+
+.marginedFooter {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+@container editorial (min-width: 1040px) {
+  .margined {
+    display: grid;
+    grid-template-columns: var(--margin) var(--measure);
+    column-gap: var(--gutter);
+    max-width: none;
+  }
+
+  .postHeader {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+  }
+
+  .postHeader > * {
+    grid-column: 2;
+  }
+
+  .postHeader .kicker {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding-top: 0.6em;
+  }
+
+  .toc {
+    display: block;
+    grid-column: 1;
+  }
+
+  .tocInner {
+    position: sticky;
+    top: 24px;
+  }
+
+  .tocLabel {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    display: block;
+    padding: 5px 0 5px 10px;
+    border-left: 2px solid var(--rule);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-dim);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    border-left-color: var(--accent);
+    color: var(--ink-strong);
+  }
+
+  .toc a span {
+    color: var(--accent);
+  }
+
+  .margined > .body {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .margined .body [data-post-section-heading] {
+    position: relative;
+  }
+
+  .margined .body [data-post-roman] {
+    position: absolute;
+    left: calc(-1 * (var(--margin) + var(--gutter)));
+    top: -0.15em;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .margined .body [data-post-item] {
+    grid-template-columns: var(--margin) minmax(0, 1fr);
+    gap: var(--gutter);
+    margin-left: calc(-1 * (var(--margin) + var(--gutter)));
+  }
+
+  .margined .body [data-post-item-side] {
+    position: sticky;
+  }
+
+  .marginedFooter {
+    max-width: none;
+    padding-left: calc(200px + 56px);
+    margin-inline: 0;
   }
 }

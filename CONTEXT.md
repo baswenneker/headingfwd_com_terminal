@@ -38,7 +38,9 @@ overview card, the meta description and the RSS feed show. Written for someone
 who has *not* yet decided to read.
 
 **Lead** — the opening paragraphs of the article itself: everything in the
-Markdown before the first `##`. Written for someone who *has* decided to read.
+Markdown before the first `##`. Written for someone who *has* decided to read. Its first paragraph is set
+larger than the rest, as the stand-first; the paragraphs after it read as body
+text.
 A body therefore never opens with a heading: a `## In short` at the top would
 become section I and leave the piece without a lead.
 
