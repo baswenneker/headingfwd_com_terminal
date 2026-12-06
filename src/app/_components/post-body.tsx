@@ -3,7 +3,8 @@ import Image from "next/image";
 import Markdown from "react-markdown";
 import remarkDirective from "remark-directive";
 import remarkGfm from "remark-gfm";
-import type { Element } from "hast";
+import type { Element, ElementContent } from "hast";
+import { CodeBlock } from "~/app/_components/code-block";
 import { postAssets } from "~/content/blog/assets";
 import { remarkPostStructure } from "~/content/blog/remark-post-structure";
 import { POST_COPY } from "~/content/site-content";
@@ -15,9 +16,10 @@ import { draftPreviewEnabled, type PostLanguage } from "~/content/posts";
  *
  * Everything happens on the server: the Markdown is parsed, restructured into
  * the editorial layout, and its charts drawn to SVG, all before the HTML
- * leaves the machine. An editorial page therefore ships no application
- * JavaScript, and a crawler that never runs a script still sees the whole
- * article.
+ * leaves the machine. A crawler that never runs a script still sees the
+ * whole article. The one piece of client JavaScript is the code block's copy
+ * and fold buttons (`code-block.tsx`), and the text they act on is in the
+ * HTML already.
  *
  * The pipeline is the project's existing react-markdown stack plus three
  * plugins: GFM for tables and footnotes, directives for the `:::` containers,
@@ -36,6 +38,13 @@ import { draftPreviewEnabled, type PostLanguage } from "~/content/posts";
  */
 function hasFlag(node: Element | undefined, name: string): boolean {
   return node ? name in node.properties : false;
+}
+
+/** The text inside a hast node, the way `textContent` reads it. */
+function textOf(node: ElementContent | Element): string {
+  if (node.type === "text") return node.value;
+  if (node.type === "element") return node.children.map(textOf).join("");
+  return "";
 }
 
 /**
@@ -131,6 +140,17 @@ export async function PostBody({
             >
               {children}
             </a>
+          );
+        },
+        pre({ node, children }) {
+          // A fenced block ends in a newline, which is not a line of its own.
+          const lineCount = node
+            ? textOf(node).replace(/\n$/, "").split("\n").length
+            : 0;
+          return (
+            <CodeBlock lineCount={lineCount} labels={POST_COPY[lang].code}>
+              {children}
+            </CodeBlock>
           );
         },
         table({ node: _node, children, ...rest }) {

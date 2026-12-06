@@ -37,6 +37,11 @@ A post is prose. Nothing on the page needs application JavaScript, and a
 crawler that never executes a script should still receive the whole article.
 Charts are drawn to SVG on the server for the same reason.
 
+Amended December 2026: a code block now carries a copy button and folds when
+it runs past 24 lines (`code-block.tsx`). That is the one piece of client
+JavaScript on a post. The rule above still holds: the whole text is in the
+HTML, and folding only clips it.
+
 A nested layout cannot set attributes on `html` or `body`, which the terminal
 needs to be `overflow: hidden` on a cyan gradient. The blog layout therefore
 marks its own wrapper with `data-blog-root`, and `globals.css` undoes both with

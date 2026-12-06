@@ -286,6 +286,88 @@ test.describe("Post page (/blog/<slug>)", () => {
     );
   });
 
+  test("the byline names the author, the date and the reading time", async ({
+    page,
+  }) => {
+    await page.goto(`/blog/${TEMPLATE.slug}`);
+    const header = page.locator("article header");
+
+    await expect(header).toContainText("Bas Wenneker");
+    await expect(header.locator("time")).toHaveText(TEMPLATE.date);
+    await expect(header).toContainText(/\d+ min read/);
+  });
+
+  test("the contents list links to every section", async ({ page }) => {
+    // Wide enough for the margin the contents list sits in.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/blog/${TEMPLATE.slug}`);
+    const contents = page.getByRole("navigation", { name: "Contents" });
+
+    await expect(contents.getByRole("link")).toHaveCount(2);
+    for (const link of await contents.getByRole("link").all()) {
+      const href = await link.getAttribute("href");
+      expect(href).toMatch(/^#section-/);
+      await expect(page.locator(href!)).toHaveCount(1);
+    }
+  });
+
+  test("a code block copies its text", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`/blog/${TEMPLATE.slug}`);
+
+    await expect(page.getByText("3 lines")).toBeVisible();
+    await page.getByRole("button", { name: "Copy" }).click();
+    await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain("export function isPublished");
+  });
+
+  test("a long code block starts folded and unfolds", async ({ page }) => {
+    const slug = "e2e-long-code-check";
+    const file = join(process.cwd(), "content", "blog", `${slug}.md`);
+    const lines = Array.from({ length: 40 }, (_, i) => `line ${i + 1}`);
+
+    await writeFile(
+      file,
+      [
+        "---",
+        'title: "Long code check"',
+        "date: 2026-02-01",
+        "lang: en",
+        'excerpt: "A post with one long code block."',
+        "draft: true",
+        "---",
+        "",
+        "The lead.",
+        "",
+        "```text",
+        ...lines,
+        "```",
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+
+    try {
+      await page.goto(`/blog/${slug}`);
+      const toggle = page.getByRole("button", { name: "Show all 40 lines" });
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      // Folded, the block shows less than it holds.
+      const body = page.locator("[data-post-code-body]");
+      const clipped = () =>
+        body.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+      expect(await clipped()).toBe(true);
+
+      await toggle.click();
+      await expect(
+        page.getByRole("button", { name: "Collapse" }),
+      ).toHaveAttribute("aria-expanded", "true");
+      expect(await clipped()).toBe(false);
+    } finally {
+      await rm(file, { force: true });
+    }
+  });
+
   test("a post links back to the terminal", async ({ page }) => {
     await page.goto(`/blog/${TEMPLATE.slug}`);
     await expect(
