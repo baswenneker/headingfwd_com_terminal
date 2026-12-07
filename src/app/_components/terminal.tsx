@@ -3,8 +3,9 @@
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { useChat } from "@ai-sdk/react";
+import { useMutation } from "@tanstack/react-query";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { api } from "~/trpc/react";
+import { useTRPC } from "~/trpc/react";
 import { env } from "~/env";
 import styles from "./terminal.module.css";
 import { renderFeedLine } from "./terminal-feed";
@@ -132,7 +133,10 @@ export function Terminal({ initialCommand }: TerminalProps = {}) {
   const bodyRef = useRef<HTMLDivElement>(null);
 
   // tRPC mutation that creates a verified session after Turnstile challenge.
-  const initSessionMutation = api.chat.initSession.useMutation();
+  const trpc = useTRPC();
+  const initSessionMutation = useMutation(
+    trpc.chat.initSession.mutationOptions(),
+  );
 
   // AI chat hook — starts with an empty message history. The session ID is
   // injected into every request via the transport body callback so we always
