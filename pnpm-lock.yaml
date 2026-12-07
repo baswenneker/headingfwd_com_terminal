@@ -33,12 +33,12 @@ importers:
       '@trpc/client':
         specifier: ^11.36.7
         version: 11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3)
-      '@trpc/react-query':
-        specifier: ^11.36.7
-        version: 11.36.7(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3))(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       '@trpc/server':
         specifier: ^11.36.7
         version: 11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+      '@trpc/tanstack-react-query':
+        specifier: ^11.36.7
+        version: 11.36.7(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3))(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -1170,16 +1170,6 @@ packages:
       '@trpc/server': 11.36.7
       typescript: '>=5.7.2'
 
-  '@trpc/react-query@11.36.7':
-    resolution: {integrity: sha512-SjHDfZJyfYhTrsEjNs2GObxBnuElAzFAq5SdHVWd930UgWuQvqmoEWbfk0pItWIsu87DvPSi/6YTCCT8QtA8Mg==}
-    deprecated: '@trpc/react-query only gets bug fixes and will be removed in the next major version of tRPC. Use @trpc/tanstack-react-query instead: https://trpc.io/docs/client/tanstack-react-query/migrating'
-    peerDependencies:
-      '@tanstack/react-query': ^5.80.3
-      '@trpc/client': 11.36.7
-      '@trpc/server': 11.36.7
-      react: '>=18.2.0'
-      typescript: '>=5.7.2'
-
   '@trpc/server@11.36.7':
     resolution: {integrity: sha512-9DTctn7OzuW7JG42JSLs/9GJmUZsKcDLS6UIlY9wu8086KzlWo+qfWw4MmauNPFn+uIFnTa9Y6V8+T/VXARJvg==}
     peerDependencies:
@@ -1200,6 +1190,15 @@ packages:
         optional: true
       next:
         optional: true
+
+  '@trpc/tanstack-react-query@11.36.7':
+    resolution: {integrity: sha512-Bb+kySNMpBHpSOlar2Lo2JaxPkSBIUomC6JX5kJiAqaXwTGjbOZCSCS3Qvp0+lm5RJKpgrMLfbU5muaB3dVNkA==}
+    peerDependencies:
+      '@tanstack/react-query': ^5.106.0
+      '@trpc/client': 11.36.7
+      '@trpc/server': 11.36.7
+      react: '>=18.2.0'
+      typescript: '>=5.7.2'
 
   '@types/debug@4.1.13':
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
@@ -4092,20 +4091,20 @@ snapshots:
       '@trpc/server': 11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       typescript: 6.0.3
 
-  '@trpc/react-query@11.36.7(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3))(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)':
-    dependencies:
-      '@tanstack/react-query': 5.108.6(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client': 11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3)
-      '@trpc/server': 11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
-      react: 19.3.1
-      typescript: 6.0.3
-
   '@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
     optionalDependencies:
       '@types/ws': 8.18.2
       next: 16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+
+  '@trpc/tanstack-react-query@11.36.7(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3))(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)':
+    dependencies:
+      '@tanstack/react-query': 5.108.6(@types/react@19.3.3)(react@19.3.1)
+      '@trpc/client': 11.36.7(@trpc/server@11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3))(typescript@6.0.3)
+      '@trpc/server': 11.36.7(@types/ws@8.18.2)(next@16.5.0(@babel/core@7.29.16)(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+      react: 19.3.1
+      typescript: 6.0.3
 
   '@types/debug@4.1.13':
     dependencies:
