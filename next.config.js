@@ -4,8 +4,55 @@
  */
 import "./src/env.js";
 
+const isDev = process.env.NODE_ENV === "development";
+
+/**
+ * Content-Security-Policy without nonces, so every page stays prerendered (a
+ * nonce would force a render per request). `'unsafe-inline'` on scripts is the
+ * price of that: Next.js inlines its bootstrap scripts.
+ *
+ * Third parties: Cloudflare Turnstile (script + iframe) and YouTube (thumbnail
+ * + iframe, only after a click). Vercel Analytics and Speed Insights load from
+ * `/_vercel/*`, which is same-origin. `upgrade-insecure-requests` only on
+ * Vercel: the local production build is served over plain HTTP.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data: https://img.youtube.com",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "frame-src https://challenges.cloudflare.com https://www.youtube.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  // No `preload`: leaving the browsers' preload list takes months.
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains",
+  },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Older browsers that ignore `frame-ancestors`.
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  },
+];
+
 /** @type {import("next").NextConfig} */
 const config = {
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   // Caching is explicit: `"use cache"` + `cacheLife` where content may change
   // after the build (scheduled blog posts), everything else prerenders.
   cacheComponents: true,
