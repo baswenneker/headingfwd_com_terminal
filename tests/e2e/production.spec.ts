@@ -88,4 +88,48 @@ test.describe("Production build", { tag: "@prod" }, () => {
     const after = await routeCacheFiles();
     expect(after.filter((f) => !before.includes(f))).toEqual([]);
   });
+
+  test("every page sends the security headers", async ({ page }) => {
+    for (const path of ["/", "/blog", "/portfolio", "/nope"]) {
+      const res = await page.request.get(path);
+      const h = res.headers();
+      expect(h["content-security-policy"], path).toContain(
+        "frame-ancestors 'none'",
+      );
+      expect(h["strict-transport-security"], path).toContain(
+        "includeSubDomains",
+      );
+      expect(h["x-content-type-options"], path).toBe("nosniff");
+      expect(h["x-frame-options"], path).toBe("DENY");
+      expect(h["referrer-policy"], path).toBe(
+        "strict-origin-when-cross-origin",
+      );
+      expect(h["permissions-policy"], path).toContain("camera=()");
+    }
+  });
+
+  test("the CSP blocks nothing the site itself loads", async ({ page }) => {
+    const violations: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.text().includes("Content Security Policy")) {
+        violations.push(msg.text());
+      }
+    });
+    const kase = visibleCases().find((c) => c.videos?.length);
+    const paths = ["/", "/blog", `/blog/${publishedPosts()[0]!.slug}`];
+    if (kase) paths.push(`/portfolio/${kase.slug}`);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+    }
+    if (kase) {
+      await page.goto(`/portfolio/${kase.slug}`);
+      await page
+        .getByRole("button", { name: /Play video/ })
+        .first()
+        .click();
+      await expect(page.locator("iframe").first()).toBeVisible();
+    }
+    expect(violations).toEqual([]);
+  });
 });
