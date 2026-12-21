@@ -360,7 +360,7 @@ test.describe("Post page (/blog/<slug>)", () => {
 
       await toggle.click();
       await expect(
-        // exact: the Next.js dev overlay adds a "Collapse badge" button
+        // exact: Next's dev overlay has its own "Collapse badge" button.
         page.getByRole("button", { name: "Collapse", exact: true }),
       ).toHaveAttribute("aria-expanded", "true");
       expect(await clipped()).toBe(false);
