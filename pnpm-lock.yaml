@@ -55,8 +55,8 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0
       langsmith:
-        specifier: ^0.14.6
-        version: 0.14.6(@opentelemetry/api@1.9.1)(ws@8.23.1)
+        specifier: ^0.16.1
+        version: 0.16.1(@opentelemetry/api@1.9.1)(ws@8.23.1)
       marked:
         specifier: ^18.4.1
         version: 18.4.1
@@ -2358,8 +2358,8 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  langsmith@0.14.6:
-    resolution: {integrity: sha512-vlYnp0jO4Y2nprLEw7tCDmrChOGkQm26F+DZAQsA9r8oMyCv+axg8QPVph6bVyK6E+A9vWB8y1DTf4fNUMJWdg==}
+  langsmith@0.16.1:
+    resolution: {integrity: sha512-tve9Unki9xHDVycjE4Odsv1qWKeqOHkmOwijAI5vYQVxSQvgagC023fUtAlDwQM+THajVre5x4y8ZhTdjeJ4Ug==}
     peerDependencies:
       '@modelcontextprotocol/sdk': '*'
       '@opentelemetry/api': '*'
@@ -5335,7 +5335,7 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  langsmith@0.14.6(@opentelemetry/api@1.9.1)(ws@8.23.1):
+  langsmith@0.16.1(@opentelemetry/api@1.9.1)(ws@8.23.1):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
