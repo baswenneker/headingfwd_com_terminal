@@ -41,7 +41,7 @@
     "ai": "^7.1.16",
     "drizzle-orm": "^0.45.4",
     "image-size": "^2.4.0",
-    "langsmith": "^0.14.6",
+    "langsmith": "^0.16.1",
     "marked": "^18.4.2",
     "next": "16.5.3",
     "react": "^19.3.1",
